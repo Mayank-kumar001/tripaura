@@ -3,7 +3,7 @@ import WebSocket from 'ws';
 import dotenv from 'dotenv';
 import fastifyFormBody from '@fastify/formbody';
 import fastifyWs from '@fastify/websocket';
-
+import ngrok from '@ngrok/ngrok';
 // Load environment variables from .env file
 dotenv.config();
 
@@ -274,3 +274,6 @@ fastify.listen({ port: PORT }, (err) => {
     }
     console.log(`Server is listening on port ${PORT}`);
 });
+
+ngrok.connect({ addr: PORT, authtoken_from_env: true })
+	.then(listener => console.log(`Ingress established at: ${listener.url()}`));
